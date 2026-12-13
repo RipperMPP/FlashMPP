@@ -378,3 +378,10 @@ button:hover {
   font-size: 13px;
   line-height: 1.7;
 }
+.logo-titre {
+  width: 36px;
+  height: 36px;
+  vertical-align: middle;
+  margin-right: 8px;
+  border-radius: 6px;
+}
