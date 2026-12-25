@@ -151,10 +151,10 @@ function genererAvis() {
 
   // Conclusion
   const conclusionTexte = {
-    excellent: "Excellent mois, continue ainsi.",
-    bon:       "Bon mois, continue dans cette voie.",
-    passable:  "Mois passable, des efforts sont attendus pour le mois prochain.",
-    mauvais:   "Mauvais mois, une amélioration significative est attendue.",
+    excellent: ". Excellent mois, continue ainsi.",
+    bon:       ". Bon mois, continue dans cette voie.",
+    passable:  ". Mois passable, des efforts sont attendus pour le mois prochain.",
+    mauvais:   ". Mauvais mois, une amélioration significative est attendue.",
   }[ensemble];
 
   // Poste
