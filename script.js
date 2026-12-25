@@ -59,6 +59,7 @@ function genererAvis() {
   const fma           = document.getElementById("fma").value;
   const formation     = document.getElementById("formation").value;
   const rappels       = document.getElementById("rappels").value;
+  const remarqueLibre = document.getElementById("remarque_libre").value.trim();
   const sig_grade     = document.getElementById("sig_grade").value;
   const sig_pseudo    = document.getElementById("sig_pseudo").value;
   const sig_fonction  = document.getElementById("sig_fonction").value;
@@ -287,11 +288,17 @@ function genererAvis() {
 
   // Assemblage final
   let avis = "";
-  if (opt_entete) avis += `${entete}\n\n`;
+  if (opt_entete) avis += `${entete}
+
+`;
   avis += `${presenceTexte} ${statsTexte} ${commTexte} ${comportTexte} ${planningTexte} ${epiTexte} ${formationTexte} ${fmaTexte}`;
   if (posteTexte) avis += ` ${posteTexte}`;
-  avis += ` ${rappelsTexte} ${conclusionTexte}`;
-  if (opt_signature) avis += `\n\n${signature}`;
+  avis += ` ${rappelsTexte}`;
+  if (remarqueLibre) avis += ` ${remarqueLibre}`;
+  avis += ` ${conclusionTexte}`;
+  if (opt_signature) avis += `
+
+${signature}`;
 
   const resultat = document.getElementById("resultat");
   resultat.className = "formulaire-visible";
@@ -337,6 +344,7 @@ function resetFormulaire() {
   document.getElementById("fma").selectedIndex = 0;
   document.getElementById("formation").selectedIndex = 0;
   document.getElementById("rappels").selectedIndex = 0;
+  document.getElementById("remarque_libre").value = "";
   document.getElementById("opt_entete").checked    = false;
   document.getElementById("opt_signature").checked  = false;
   document.getElementById("resultat").className = "formulaire-cache";
