@@ -109,15 +109,24 @@
       names.forEach(name => caches.delete(name));
     });
   }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistration().then(r => { if (r) r.update(); });
+  }
   const popup = document.getElementById("popup-maj");
   popup.style.display = "block";
   setTimeout(() => {
     popup.style.display = "none";
-    location.reload(true);
+    location.reload();
   }, 2000);
 }
 </script>
 </div>
 
+<script>
+  // Pages toujours à jour, sans Ctrl+F5 (voir sw.js)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
 </body>
 </html>

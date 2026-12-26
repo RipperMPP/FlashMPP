@@ -1,8 +1,7 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// FlashMPP — Pré-remplissage de la signature depuis « Mon profil » (profil.html).
-// Le profil est lu dans le navigateur (localStorage) : rien n'est envoyé à un serveur.
-// L'enregistrement, la modification et la suppression se font sur profil.html.
-// ─────────────────────────────────────────────────────────────────────────────
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
 (function () {
   const CLE = "flashmpp_profil";
   const $ = id => document.getElementById(id);
