@@ -289,8 +289,8 @@ function genererAvis() {
         const partenaire = partenaireBinome[poste] || "l'adjoint";
         const repMap = {
           equilibree:        `La répartition des tâches avec ${partenaire} est équilibrée.`,
-          desavantage_lui:   "La répartition des tâches est déséquilibrée avec un désavantage pour lui.",
-          desavantage_autre: `La répartition des tâches est déséquilibrée avec un désavantage pour ${partenaire}.`,
+          avantage_lui:   "La répartition des tâches est déséquilibrée avec un avantage pour lui.",
+          avantage_autre: `La répartition des tâches est déséquilibrée avec un avantage pour ${partenaire}.`,
         };
         if (repMap[elRep.value]) parties.push(repMap[elRep.value]);
       }
