@@ -7,16 +7,32 @@ const champsParPoste = {
   responsable_formation_caserne:  ["tenue_poste", "traitement_formations", "transmission_formations"],
   chef_centre_adjoint:            ["tenue_poste", "budget", "surveillance_subordonnes", "promotions_exclusions", "crss", "avis_responsables", "equilibrage_sections", "repartition_taches"],
   chef_centre:                    ["tenue_poste", "budget", "surveillance_subordonnes", "promotions_exclusions", "crss", "avis_responsables", "equilibrage_sections", "repartition_taches"],
-  chef_groupement:                ["tenue_poste", "budget", "surveillance_subordonnes"],
-  chef_groupement_adjoint:        ["tenue_poste", "budget", "surveillance_subordonnes"],
-  responsable_formation:          ["tenue_poste", "traitement_formations"],
-  responsable_formation_adjoint:  ["tenue_poste", "traitement_formations"],
-  responsable_operations:         ["tenue_poste", "crss"],
-  responsable_operations_adjoint: ["tenue_poste", "crss"],
-  responsable_rh:                 ["tenue_poste", "promotions_exclusions", "surveillance_subordonnes"],
-  responsable_rh_adjoint:         ["tenue_poste", "promotions_exclusions", "surveillance_subordonnes"],
-  responsable_technique:          ["tenue_poste", "budget", "surveillance_subordonnes"],
-  responsable_technique_adjoint:  ["tenue_poste", "budget", "surveillance_subordonnes"],
+  chef_groupement:                ["tenue_poste", "budget", "surveillance_subordonnes", "repartition_taches"],
+  chef_groupement_adjoint:        ["tenue_poste", "budget", "surveillance_subordonnes", "repartition_taches"],
+  responsable_formation:          ["tenue_poste", "traitement_formations", "repartition_taches"],
+  responsable_formation_adjoint:  ["tenue_poste", "traitement_formations", "repartition_taches"],
+  responsable_operations:         ["tenue_poste", "crss", "repartition_taches"],
+  responsable_operations_adjoint: ["tenue_poste", "crss", "repartition_taches"],
+  responsable_rh:                 ["tenue_poste", "promotions_exclusions", "surveillance_subordonnes", "repartition_taches"],
+  responsable_rh_adjoint:         ["tenue_poste", "promotions_exclusions", "surveillance_subordonnes", "repartition_taches"],
+  responsable_technique:          ["tenue_poste", "budget", "surveillance_subordonnes", "repartition_taches"],
+  responsable_technique_adjoint:  ["tenue_poste", "budget", "surveillance_subordonnes", "repartition_taches"],
+};
+
+// Partenaire du binôme (pour la répartition des tâches) : le texte et le libellé s'adaptent au poste
+const partenaireBinome = {
+  chef_centre:                    "l'adjoint",
+  chef_centre_adjoint:            "le chef de centre",
+  chef_groupement:                "l'adjoint",
+  chef_groupement_adjoint:        "le chef de groupement",
+  responsable_formation:          "l'adjoint",
+  responsable_formation_adjoint:  "le responsable formation",
+  responsable_operations:         "l'adjoint",
+  responsable_operations_adjoint: "le responsable opérations-prévisions",
+  responsable_rh:                 "l'adjoint",
+  responsable_rh_adjoint:         "le responsable des ressources humaines",
+  responsable_technique:          "l'adjoint",
+  responsable_technique_adjoint:  "le responsable technique",
 };
 
 const tousLesBlocs = [
@@ -40,6 +56,10 @@ function afficherChampPoste() {
     const el = document.getElementById("bloc_" + champ);
     if (el) el.style.display = champsActifs.includes(champ) ? "flex" : "none";
   });
+  const labelRep = document.querySelector("#bloc_repartition_taches label");
+  if (labelRep && partenaireBinome[poste]) {
+    labelRep.textContent = "Répartition des tâches avec " + partenaireBinome[poste];
+  }
 }
 
 function genererAvis() {
@@ -266,17 +286,12 @@ function genererAvis() {
     if (champs.includes("repartition_taches")) {
       const elRep = document.getElementById("repartition_taches");
       if (elRep) {
-        const repMap = poste === "chef_centre_adjoint"
-          ? {
-              equilibree:        "La répartition des tâches avec le chef de centre est équilibrée.",
-              desavantage_lui:   "La répartition des tâches est déséquilibrée avec un désavantage pour lui.",
-              desavantage_autre: "La répartition des tâches est déséquilibrée avec un désavantage pour le chef de centre.",
-            }
-          : {
-              equilibree:        "La répartition des tâches avec l'adjoint est équilibrée.",
-              desavantage_lui:   "La répartition des tâches est déséquilibrée avec un désavantage pour lui.",
-              desavantage_autre: "La répartition des tâches est déséquilibrée avec un désavantage pour l'adjoint.",
-            };
+        const partenaire = partenaireBinome[poste] || "l'adjoint";
+        const repMap = {
+          equilibree:        `La répartition des tâches avec ${partenaire} est équilibrée.`,
+          desavantage_lui:   "La répartition des tâches est déséquilibrée avec un désavantage pour lui.",
+          desavantage_autre: `La répartition des tâches est déséquilibrée avec un désavantage pour ${partenaire}.`,
+        };
         if (repMap[elRep.value]) parties.push(repMap[elRep.value]);
       }
     }
